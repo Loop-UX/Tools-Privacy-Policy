@@ -7,6 +7,7 @@ Three static pages that say what Loop UX's own Chrome extensions and Google Work
 - `index.html`: the list of the policies. `chrome-extensions/index.html` and `workspace-add-ons/index.html`: the policies, with a section per tool.
 - `page.css`, `nav.js`, `share.js` and `theme.js`: shared by the pages. `loopux/`: files from the Loop UX design system kit, copied unchanged.
 - `assets/icons/`: each tool's 128 px icon from the Loop UX tool icon pack (`tool-icons/` in Loop-UX/Design-System), named after its section ID.
+- `.github/`: the CI check (`workflows/checks.yml` runs `scripts/check-links.py`, standard-library Python) on every pull request and push to `main`: the HTML parses, every relative link, file and `#fragment` resolves, the section IDs the store listings link to are there and the root page forwards them, and README.md has 15 lines at most. Run it with `python3 .github/scripts/check-links.py`. Keep its ID lists in step with the skill's table when a section ID changes.
 - Computer setup and the shared skills (`tools-privacy-policy`): Loop-UX/Handbook, `SETUP.md`.
 
 ## Rules
