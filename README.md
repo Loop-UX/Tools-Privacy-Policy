@@ -11,4 +11,4 @@ Status: live. GitHub Pages serves the pages from `main` at https://loop-ux.githu
 
 ## Working on it
 
-Open this folder with an AI coding agent: [`AGENTS.md`](AGENTS.md) is its manual. To set up a computer, follow the Handbook's [SETUP.md](https://github.com/Loop-UX/Handbook/blob/main/SETUP.md). The repository runs no checks of its own; the `tools-privacy-policy` skill checks the pages before a push.
+Open this folder with an AI coding agent: [`AGENTS.md`](AGENTS.md) is its manual. To set up a computer, follow the Handbook's [SETUP.md](https://github.com/Loop-UX/Handbook/blob/main/SETUP.md). A GitHub Actions check on every pull request makes sure the HTML parses and every link, file and section ID resolves; the `tools-privacy-policy` skill runs the full check of the pages before a push.

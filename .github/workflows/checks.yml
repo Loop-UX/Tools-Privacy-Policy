@@ -1,0 +1,34 @@
+# Checks the pages on every pull request and on pushes to main: the HTML parses,
+# every relative link, file and #fragment resolves, and the section IDs the store
+# listings link to are there. The full page check (scripts/check-pages.py in the
+# tools-privacy-policy skill) runs before a push.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the run it replaces.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    name: Pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Actions are pinned to full commit hashes, since a tag like v7 can be
+    # moved to different code. The comment after each hash is its release.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Standard library only, with the runner's own Python 3.
+      - name: Check links, IDs and HTML
+        run: python3 .github/scripts/check-links.py .
